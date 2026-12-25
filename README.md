@@ -1,9 +1,10 @@
-# Corporate IS — Лабораторная работа №1
+# Corporate IS — Лабораторная работа №2
 
-Базовый бэкенд-проект на **Django** с подключением к базе данных **PostgreSQL** в контейнере **Docker**, панелью администратора и приложением `employees` для учёта сотрудников.
+Бэкенд-проект на **Django** и **Django REST Framework** с подключением к базе данных **PostgreSQL** в контейнере **Docker**, панелью администратора и REST API для учёта отделов и сотрудников (`employees`).
 
 ## Стек технологий
 * Python 3.x / Django
+* Django REST Framework (DRF)
 * PostgreSQL 16
 * Docker / Docker Compose
 
@@ -22,7 +23,7 @@ cd corporate-is-lab1
 ```bash
 python3 -m venv venv
 source venv/bin/activate  # Для Windows: venv\Scripts\activate
-pip install django psycopg2-binary python-dotenv
+pip install django djangorestframework psycopg2-binary python-dotenv
 ```
 *(Если у вас в проекте есть файл `requirements.txt`, можно выполнить `pip install -r requirements.txt`)*
 
@@ -49,13 +50,47 @@ python manage.py migrate
 python manage.py createsuperuser
 ```
 
-### 6. Запуск сервера разработки
+### 6. Запуск сервера разработки и API
 ```bash
 python manage.py runserver
 ```
-После запуска проект будет доступен по адресу:
-* Главная страница: `http://127.0.0`
+После запуска проект и интерактивный интерфейс Browsable API будут доступны по адресам:
 * Панель администратора: `http://127.0.0`
+* API сотрудников: `http://127.0.0`
+* API отделов: `http://127.0.0`
+
+---
+
+## Примеры запросов к REST API
+
+**Получить список всех сотрудников (GET):**
+```bash
+curl http://127.0.0
+```
+
+**Получить одного сотрудника по ID (GET):**
+```bash
+curl http://127.0.0
+```
+
+**Создать нового сотрудника (POST):**
+```bash
+curl -X POST http://127.0.0 \
+  -H "Content-Type: application/json" \
+  -d '{"full_name": "Иванова Анна", "position": "Менеджер", "hired_at": "2026-09-15", "department": 1}'
+```
+
+**Частично обновить данные сотрудника (PATCH):**
+```bash
+curl -X PATCH http://127.0.0 \
+  -H "Content-Type: application/json" \
+  -d '{"position": "Ведущий менеджер"}'
+```
+
+**Удалить сотрудника (DELETE):**
+```bash
+curl -X DELETE http://127.0.0
+```
 
 ---
 
