@@ -55,9 +55,9 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 После запуска проект и интерактивный интерфейс Browsable API будут доступны по адресам:
-* Панель администратора: `http://127.0.0`
-* API сотрудников: `http://127.0.0`
-* API отделов: `http://127.0.0`
+* Панель администратора: `http://localhost:8000/admin/`
+* API сотрудников: `http://localhost:8000/api/employees/`
+* API отделов: `http://localhost:8000/api/departments/`
 
 ---
 
@@ -65,31 +65,31 @@ python manage.py runserver
 
 **Получить список всех сотрудников (GET):**
 ```bash
-curl http://127.0.0
+curl http://localhost:8000/api/employees/
 ```
 
 **Получить одного сотрудника по ID (GET):**
 ```bash
-curl http://127.0.0
+curl http://localhost:8000/api/employees/1/
 ```
 
 **Создать нового сотрудника (POST):**
 ```bash
-curl -X POST http://127.0.0 \
+curl -X POST http://localhost:8000/api/employees/ \
   -H "Content-Type: application/json" \
   -d '{"full_name": "Иванова Анна", "position": "Менеджер", "hired_at": "2026-09-15", "department": 1}'
 ```
 
 **Частично обновить данные сотрудника (PATCH):**
 ```bash
-curl -X PATCH http://127.0.0 \
+curl -X PATCH http://localhost:8000/api/employees/1/ \
   -H "Content-Type: application/json" \
   -d '{"position": "Ведущий менеджер"}'
 ```
 
 **Удалить сотрудника (DELETE):**
 ```bash
-curl -X DELETE http://127.0.0
+curl -X DELETE http://localhost:8000/api/employees/1/
 ```
 
 ---
